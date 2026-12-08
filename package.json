@@ -5,8 +5,8 @@
   "description": "سامانه هوشمند مدیریت دفتر خدمات الکترونیک قضایی",
   "scripts": {
     "dev": "next dev -H 0.0.0.0 -p 3000",
-    "build": "next build",
-    "start": "next start -H 0.0.0.0 -p 3000",
+    "build": "prisma generate && next build",
+    "start": "prisma migrate deploy && next start -H 0.0.0.0 -p ${PORT:-3000}",
     "worker": "tsx src/worker/index.ts",
     "typecheck": "tsc --noEmit",
     "lint": "next lint",
